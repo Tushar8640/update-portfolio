@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Syne } from "next/font/google";
 import "./globals.css";
 
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { ThemeProvider } from "@/components/theme-provider";
-import { AnimatedBackground } from "@/components/animated-background";
+import { SiteShell } from "@/components/site-shell";
 import { siteConfig } from "@/lib/site";
 
 const geistSans = Geist({
@@ -16,6 +14,19 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -30,16 +41,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${syne.variable} antialiased`}
+      >
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground relative">
-            <AnimatedBackground />
-            <div className="relative z-10">
-              <SiteHeader />
-              <main className="mx-auto max-w-5xl px-4 py-10 sm:py-12 md:py-16">{children}</main>
-              <SiteFooter />
-            </div>
-          </div>
+          <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
     </html>
