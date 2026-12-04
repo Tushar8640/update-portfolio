@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 
 import { mdxComponents } from "@/components/mdx-components";
-import { formatBlogDate, getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { formatIndexDate, surface } from "@/lib/design-tokens";
 import { BackButton } from "@/components/back-button";
 import { BlogSidebar } from "@/components/blog-sidebar";
+import { PageReveal } from "@/components/motion-primitives";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -52,48 +54,57 @@ export default async function BlogPostPage({
   });
 
   return (
-    <div className="mx-auto max-w-7xl">
-      <BackButton />
-      
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
-        {/* Main Content */}
-        <article className="min-w-0 max-w-4xl">
-          <header className="mb-8 space-y-4 border-b border-border pb-8">
-            <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-              {post.meta.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <time dateTime={post.meta.date}>{formatBlogDate(post.meta.date)}</time>
-              <span>•</span>
+    <PageReveal className="space-y-6">
+      <div data-reveal>
+        <BackButton />
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_230px]">
+        {/* Main Article */}
+        <article
+          data-reveal
+          className={`${surface} min-w-0 p-5 sm:p-8`}
+        >
+          <header className="mb-8 space-y-3 border-b border-[#e7e5e4] pb-6">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#57534e]">
+              <time dateTime={post.meta.date}>
+                {formatIndexDate(post.meta.date)}
+              </time>
+              <span aria-hidden="true">·</span>
               <span>{post.meta.readingMinutes} min read</span>
               {post.meta.tags.length > 0 && (
                 <>
-                  <span>•</span>
-                  <div className="flex flex-wrap gap-2">
+                  <span aria-hidden="true">·</span>
+                  <div className="flex flex-wrap gap-1.5">
                     {post.meta.tags.map((tag) => (
-                      <span key={tag} className="text-primary font-medium">#{tag}</span>
+                      <span key={tag} className="text-[#c2410c]">
+                        #{tag}
+                      </span>
                     ))}
                   </div>
                 </>
               )}
             </div>
+
+            <h1 className="text-2xl font-semibold leading-snug tracking-tight text-[#171717] sm:text-3xl">
+              {post.meta.title}
+            </h1>
+
             {post.meta.description && (
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground md:text-xl">
+              <p className="text-sm leading-relaxed text-[#57534e] sm:text-base">
                 {post.meta.description}
               </p>
             )}
           </header>
 
-          <div className="prose-custom min-w-0">
-            {compiled.content}
-          </div>
+          <div className="min-w-0">{compiled.content}</div>
         </article>
 
-        {/* Sidebar */}
-        <div className="lg:sticky lg:top-20 lg:self-start">
+        {/* Minimal Sidebar */}
+        <div data-reveal className="lg:sticky lg:top-8 lg:self-start">
           <BlogSidebar currentSlug={slug} />
         </div>
       </div>
-    </div>
+    </PageReveal>
   );
 }

@@ -1,24 +1,31 @@
 import { projects } from "@/lib/projects";
-import { ProjectsFilter } from "@/components/projects-filter";
+import { sectionTitle } from "@/lib/design-tokens";
+import { PageReveal } from "@/components/motion-primitives";
+import { ProjectsIndex } from "@/components/projects-index";
 
 export const metadata = {
   title: "Projects",
-  description: "Selected projects and case studies.",
+  description: "Selected projects and full-stack engineering work.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+    <PageReveal className="space-y-8">
+      <header data-reveal className="max-w-2xl space-y-2">
+        <p className={sectionTitle}>Archive</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
           Projects
         </h1>
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Selected full-stack work across real-time platforms, admin systems, and scalable backend services.
+        <p className="text-sm leading-relaxed text-[#57534e]">
+          Selected full-stack work across real-time platforms, multi-tenant dashboards,
+          GraphQL tooling, and scalable backend services. Hover any row to preview or
+          click a title for architecture highlights.
         </p>
-      </div>
+      </header>
 
-      <ProjectsFilter projects={projects} />
-    </div>
+      <section data-reveal aria-label="Projects table">
+        <ProjectsIndex projects={projects} idPrefix="projects" />
+      </section>
+    </PageReveal>
   );
 }

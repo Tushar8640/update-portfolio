@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F5F5F4"/>
+  <rect x="24" y="24" width="592" height="352" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+  <path d="M24 34C24 28.4772 28.4772 24 34 24H606C611.523 24 616 28.4772 616 34V58H24V34Z" fill="#FAFAF9"/>
+  <line x1="24" y1="58" x2="616" y2="58" stroke="#E7E5E4"/>
+  <circle cx="44" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="58" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="72" cy="41" r="4" fill="#D6D3D1"/>
+  <rect x="220" y="33" width="200" height="16" rx="4" fill="#F5F5F4" stroke="#E7E5E4"/>
+  <text x="320" y="44" text-anchor="middle" font-family="monospace" font-size="9" fill="#57534E">cpbs.vercel.app</text>
+  <!-- Left Application Form -->
+  <rect x="48" y="78" width="286" height="276" rx="6" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="66" y="104" font-family="monospace" font-size="9" fill="#C2410C">BILINGUAL · EN / BN</text>
+  <text x="66" y="126" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#171717">CPBS Admission Portal</text>
+  <rect x="66" y="144" width="250" height="26" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="76" y="160" font-family="monospace" font-size="9" fill="#57534E">Applicant Name &amp; School</text>
+  <rect x="66" y="180" width="250" height="26" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="76" y="196" font-family="monospace" font-size="9" fill="#57534E">bKash / Nagad / Rocket TrxID</text>
+  <rect x="66" y="218" width="118" height="26" rx="4" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="125" y="234" text-anchor="middle" font-family="monospace" font-size="8" fill="#C2410C">Verified ✓</text>
+  <rect x="194" y="218" width="122" height="26" rx="4" fill="#171717"/>
+  <text x="255" y="234" text-anchor="middle" font-family="monospace" font-size="8" fill="#FFFFFF">Download PDF</text>
+  <text x="66" y="330" font-family="monospace" font-size="8" fill="#57534E">Next.js · Prisma · PostgreSQL · Puppeteer</text>
+  <!-- Right PDF Admit Card Preview -->
+  <rect x="352" y="78" width="240" height="276" rx="6" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+  <rect x="352" y="78" width="240" height="44" rx="5" fill="#171717"/>
+  <text x="472" y="104" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFFFFF">ADMIT CARD · 2026</text>
+  <rect x="372" y="140" width="60" height="72" rx="4" fill="#F5F5F4" stroke="#E7E5E4"/>
+  <rect x="444" y="144" width="124" height="8" rx="2" fill="#171717"/>
+  <rect x="444" y="162" width="96" height="6" rx="2" fill="#A8A29E"/>
+  <rect x="444" y="178" width="112" height="6" rx="2" fill="#A8A29E"/>
+  <rect x="444" y="196" width="80" height="16" rx="3" fill="#FFF7ED"/>
+  <text x="484" y="207" text-anchor="middle" font-family="monospace" font-size="8" fill="#C2410C">ROLL #1042</text>
+  <line x1="372" y1="234" x2="572" y2="234" stroke="#E7E5E4" stroke-dasharray="3 3"/>
+  <rect x="372" y="252" width="200" height="8" rx="2" fill="#E7E5E4"/>
+  <rect x="372" y="270" width="160" height="8" rx="2" fill="#E7E5E4"/>
+  <rect x="372" y="288" width="180" height="8" rx="2" fill="#E7E5E4"/>
+  <text x="472" y="334" text-anchor="middle" font-family="monospace" font-size="8" fill="#57534E">SERVER-GENERATED PDF</text>
+</svg>

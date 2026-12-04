@@ -1,33 +1,48 @@
 import { BlogSearch } from "@/components/blog-search";
-import { formatBlogDate, getAllPosts } from "@/lib/blog";
+import { PageReveal } from "@/components/motion-primitives";
+import { getAllPosts } from "@/lib/blog";
+import { formatIndexDate, sectionTitle } from "@/lib/design-tokens";
 
 export const metadata = {
-  title: "Blog",
+  title: "Writing",
   description: "Notes on shipping real-world web apps.",
 };
 
-export default function BlogPage() {
-  const posts = getAllPosts().map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    description: p.description,
-    date: formatBlogDate(p.date),
-    readingMinutes: p.readingMinutes,
-    tags: p.tags ?? [],
-  }));
+export default async function BlogPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tag?: string }>;
+}) {
+  const { tag } = await searchParams;
+
+  const posts = [...getAllPosts()]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
+      date: formatIndexDate(p.date),
+      isoDate: p.date,
+      readingMinutes: p.readingMinutes,
+      tags: p.tags ?? [],
+    }));
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
-          Blog
+    <PageReveal className="space-y-8">
+      <header data-reveal className="max-w-2xl space-y-2">
+        <p className={sectionTitle}>Writing</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
+          Engineering Notes
         </h1>
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Short, practical notes on building and shipping clean features.
+        <p className="text-sm leading-relaxed text-[#57534e]">
+          Short, practical notes on TypeScript, Next.js, backend systems, and shipping
+          reliable web applications.
         </p>
-      </div>
+      </header>
 
-      <BlogSearch posts={posts} />
-    </div>
+      <section data-reveal aria-label="Articles index">
+        <BlogSearch posts={posts} initialTag={tag ?? null} />
+      </section>
+    </PageReveal>
   );
 }

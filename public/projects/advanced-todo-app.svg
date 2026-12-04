@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F5F5F4"/>
+  <rect x="24" y="24" width="592" height="352" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+  <path d="M24 34C24 28.4772 28.4772 24 34 24H606C611.523 24 616 28.4772 616 34V58H24V34Z" fill="#FAFAF9"/>
+  <line x1="24" y1="58" x2="616" y2="58" stroke="#E7E5E4"/>
+  <circle cx="44" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="58" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="72" cy="41" r="4" fill="#D6D3D1"/>
+  <rect x="190" y="33" width="260" height="16" rx="4" fill="#F5F5F4" stroke="#E7E5E4"/>
+  <text x="320" y="44" text-anchor="middle" font-family="monospace" font-size="9" fill="#57534E">advanced-rtk-todo.netlify.app</text>
+  <!-- Centered App Frame -->
+  <rect x="120" y="80" width="400" height="272" rx="8" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="144" y="110" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#171717">Tasks · PWA</text>
+  <rect x="424" y="96" width="72" height="18" rx="9" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="460" y="108" text-anchor="middle" font-family="monospace" font-size="8" fill="#C2410C">JWT AUTH</text>
+  <!-- Input Row -->
+  <rect x="144" y="128" width="286" height="30" rx="5" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="156" y="147" font-family="system-ui, sans-serif" font-size="10" fill="#A8A29E">Add a new task…</text>
+  <rect x="438" y="128" width="58" height="30" rx="5" fill="#171717"/>
+  <text x="467" y="147" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">Add</text>
+  <!-- Todo Items -->
+  <rect x="144" y="172" width="352" height="38" rx="5" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <rect x="158" y="184" width="14" height="14" rx="3" fill="#C2410C"/>
+  <path d="M161 191L164 194L169 188" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="184" y="187" width="160" height="7" rx="2" fill="#A8A29E"/>
+  <text x="480" y="194" text-anchor="end" font-family="monospace" font-size="8" fill="#57534E">DONE</text>
+
+  <rect x="144" y="218" width="352" height="38" rx="5" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <rect x="158" y="230" width="14" height="14" rx="3" stroke="#57534E" stroke-width="1.5"/>
+  <rect x="184" y="233" width="204" height="7" rx="2" fill="#171717"/>
+  <text x="480" y="240" text-anchor="end" font-family="monospace" font-size="8" fill="#C2410C">HIGH</text>
+
+  <rect x="144" y="264" width="352" height="38" rx="5" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <rect x="158" y="276" width="14" height="14" rx="3" stroke="#57534E" stroke-width="1.5"/>
+  <rect x="184" y="279" width="176" height="7" rx="2" fill="#171717"/>
+  <text x="480" y="286" text-anchor="end" font-family="monospace" font-size="8" fill="#57534E">REDUX</text>
+
+  <text x="144" y="330" font-family="monospace" font-size="9" fill="#57534E">React · Redux · Express · MongoDB · Installable PWA</text>
+</svg>

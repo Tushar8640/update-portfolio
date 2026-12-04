@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F5F5F4"/>
+  <rect x="24" y="24" width="592" height="352" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+  <path d="M24 34C24 28.4772 28.4772 24 34 24H606C611.523 24 616 28.4772 616 34V58H24V34Z" fill="#FAFAF9"/>
+  <line x1="24" y1="58" x2="616" y2="58" stroke="#E7E5E4"/>
+  <circle cx="44" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="58" cy="41" r="4" fill="#D6D3D1"/>
+  <circle cx="72" cy="41" r="4" fill="#D6D3D1"/>
+  <rect x="220" y="33" width="200" height="16" rx="4" fill="#F5F5F4" stroke="#E7E5E4"/>
+  <text x="320" y="44" text-anchor="middle" font-family="monospace" font-size="9" fill="#57534E">starconnect.com</text>
+  <!-- Left Sidebar -->
+  <rect x="40" y="74" width="144" height="284" rx="6" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="54" y="96" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#171717">StarConnect</text>
+  <rect x="52" y="112" width="120" height="24" rx="4" fill="#171717"/>
+  <text x="64" y="127" font-family="monospace" font-size="9" fill="#FFFFFF">● Live Webinar</text>
+  <rect x="52" y="144" width="120" height="22" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="64" y="158" font-family="monospace" font-size="9" fill="#57534E">Messages (12)</text>
+  <rect x="52" y="174" width="120" height="22" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="64" y="188" font-family="monospace" font-size="9" fill="#57534E">Schedule</text>
+  <!-- Performance badge -->
+  <rect x="52" y="294" width="120" height="48" rx="5" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="64" y="313" font-family="monospace" font-size="8" fill="#57534E">LIGHTHOUSE</text>
+  <text x="64" y="332" font-family="monospace" font-size="15" font-weight="700" fill="#C2410C">100 / 100</text>
+  <!-- Main Video / Chat Area -->
+  <rect x="200" y="74" width="248" height="172" rx="6" fill="#171717"/>
+  <rect x="216" y="90" width="54" height="16" rx="3" fill="#C2410C"/>
+  <text x="243" y="101" text-anchor="middle" font-family="monospace" font-size="8" fill="#FFFFFF">LIVE · HD</text>
+  <circle cx="324" cy="156" r="28" fill="#292524" stroke="#57534E"/>
+  <text x="324" y="160" text-anchor="middle" font-family="monospace" font-size="11" fill="#F5F5F4">SC</text>
+  <!-- Scheduling Strip -->
+  <rect x="200" y="260" width="248" height="98" rx="6" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="216" y="282" font-family="monospace" font-size="9" fill="#57534E">MICROSERVICES · REAL-TIME</text>
+  <rect x="216" y="294" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="249" y="308" text-anchor="middle" font-family="monospace" font-size="8" fill="#171717">Socket.IO</text>
+  <rect x="290" y="294" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="323" y="308" text-anchor="middle" font-family="monospace" font-size="8" fill="#171717">RabbitMQ</text>
+  <rect x="364" y="294" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="397" y="308" text-anchor="middle" font-family="monospace" font-size="8" fill="#171717">Redis</text>
+  <rect x="216" y="324" width="214" height="18" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="226" y="336" font-family="monospace" font-size="8" fill="#57534E">Elasticsearch · NestJS · Next.js</text>
+  <!-- Right Chat Panel -->
+  <rect x="462" y="74" width="138" height="284" rx="6" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="476" y="96" font-family="monospace" font-size="9" font-weight="600" fill="#57534E">LIVE CHAT</text>
+  <rect x="474" y="110" width="114" height="36" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <rect x="482" y="120" width="64" height="6" rx="2" fill="#171717"/>
+  <rect x="482" y="132" width="90" height="5" rx="2" fill="#A8A29E"/>
+  <rect x="474" y="156" width="114" height="36" rx="4" fill="#FFF7ED" stroke="#FDBA74"/>
+  <rect x="482" y="166" width="72" height="6" rx="2" fill="#C2410C"/>
+  <rect x="482" y="178" width="84" height="5" rx="2" fill="#78716C"/>
+  <rect x="474" y="202" width="114" height="36" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <rect x="482" y="212" width="58" height="6" rx="2" fill="#171717"/>
+  <rect x="482" y="224" width="92" height="5" rx="2" fill="#A8A29E"/>
+  <rect x="474" y="322" width="114" height="24" rx="4" fill="#FFFFFF" stroke="#E7E5E4"/>
+  <text x="484" y="337" font-family="monospace" font-size="8" fill="#A8A29E">Send message…</text>
+</svg>

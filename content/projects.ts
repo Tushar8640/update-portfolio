@@ -2,6 +2,7 @@ export type Project = {
   slug: string;
   title: string;
   description: string;
+  image: string;
   tags: string[];
   href?: string;
   repo?: string;
@@ -14,6 +15,7 @@ export const projects: Project[] = [
   {
     slug: "shopnext-ecommerce",
     title: "ShopNext — Discover Quality Products",
+    image: "/projects/shopnext-ecommerce.svg",
     description:
       "A production-ready e-commerce platform built with Next.js 16 (App Router), Prisma 7, and PostgreSQL. Features a full storefront, multi-step checkout, wishlist, reviews, and an admin dashboard with analytics, inventory, coupons, gift cards, flash sales, and a blog editor.",
     tags: [
@@ -41,6 +43,7 @@ export const projects: Project[] = [
   {
     slug: "kanban-graphql-board",
     title: "Kanban Board — GraphQL Project Management",
+    image: "/projects/kanban-graphql-board.svg",
     description:
       "A Trello/Jira style Kanban board built to master GraphQL end-to-end. A pnpm monorepo with an Apollo Server + Express + Mongoose backend and a Next.js (App Router) frontend using Apollo Client. Features boards, columns, drag-and-drop cards, team members, assignees, story points, and threaded comments.",
     tags: [
@@ -70,6 +73,7 @@ export const projects: Project[] = [
   {
     slug: "starconnect-platform",
     title: "StarConnect Platform",
+    image: "/projects/starconnect-platform.svg",
     description:
       "A production-grade professional networking platform with real-time communication, webinars, scheduling, and scalable backend services.",
     tags: ["Next.js", "React", "TypeScript", "NestJS", "Redis", "RabbitMQ", "Elasticsearch", "Socket.IO"],
@@ -84,6 +88,7 @@ export const projects: Project[] = [
   {
     slug: "advanced-todo-app",
     title: "Advanced Todo App",
+    image: "/projects/advanced-todo-app.svg",
     description:
       "A full-stack single-page todo management app with JWT authentication, Redux state management, and installable PWA support.",
     tags: ["React", "Tailwind", "Redux", "Express", "MongoDB", "Mongoose", "JWT", "PWA"],
@@ -100,6 +105,7 @@ export const projects: Project[] = [
   {
     slug: "library-management-website",
     title: "Library Management Website",
+    image: "/projects/library-management-website.svg",
     description:
       "A full-stack single-page library management website with JWT authentication, separate admin and user dashboards, and real-time notifications.",
     tags: ["React", "Tailwind", "Redux", "Node.js", "MongoDB", "JWT", "Socket.IO"],
@@ -116,6 +122,7 @@ export const projects: Project[] = [
   {
     slug: "expense-tracker",
     title: "Expense Tracker",
+    image: "/projects/expense-tracker.svg",
     description:
       "A React Native personal finance app for managing daily income and expenses with budgets, reports, reminders, and backup/restore support.",
     tags: ["React Native", "Expo", "Local Storage", "Dark Mode", "Finance App"],
@@ -130,6 +137,7 @@ export const projects: Project[] = [
   {
   slug: "cpbs-admission-system",
   title: "CPBS Admission System — Online Applications with Manual Payment Verification",
+  image: "/projects/cpbs-admission-system.svg",
   description:
     "A bilingual (Bengali/English) Next.js 14 admission platform for the CPBS organization in Bangladesh. Students apply online, pay via bKash/Nagad/Rocket, and download PDF admit cards once an admin verifies the transaction. Includes a JWT-secured admin dashboard for managing applicants, schools, members, and database backups.",
   tags: [

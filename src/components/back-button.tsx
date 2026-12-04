@@ -2,20 +2,22 @@
 
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "./ui/button";
+import { focusRing } from "@/lib/design-tokens";
 
 export function BackButton() {
   const router = useRouter();
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
+    <button
+      type="button"
       onClick={() => router.back()}
-      className="group -ml-2 mb-4"
+      className={`group inline-flex cursor-pointer items-center gap-1.5 rounded-sm font-mono text-xs text-[#57534e] transition-colors hover:text-[#171717] ${focusRing}`}
     >
-      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+      <ArrowLeft
+        className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+        aria-hidden="true"
+      />
       <span>Back</span>
-    </Button>
+    </button>
   );
 }
