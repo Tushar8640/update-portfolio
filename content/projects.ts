@@ -1,8 +1,20 @@
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: string;
   title: string;
   description: string;
+  /** Cover image used for the hover preview and drawer. */
   image: string;
+  imagePosition?: "top" | "center";
+  imageFit?: "cover" | "contain";
+  featured?: boolean;
+  screenshots?: ProjectScreenshot[];
   tags: string[];
   href?: string;
   repo?: string;
@@ -13,9 +25,310 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "pagelight",
+    title: "Pagelight — Offline E-Book Reader for Android",
+    image: "/projects/pagelight/website-hero.png",
+    imagePosition: "center",
+    featured: true,
+    description:
+      "A free, offline e-book reader for Android with a Material 3 interface. Reads EPUB, PDF, TXT, Markdown and HTML, with study tools, reading statistics and optional on-device natural voice. Comes with a companion website.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "WebView", "sherpa-onnx", "Next.js", "GSAP"],
+    href: "https://pagelight-omega.vercel.app",
+    repo: "https://github.com/tusar1mran/pagelight",
+    highlights: [
+      "Library dashboard with daily-goal ring, reading streak, search, grid/list views and five sort orders",
+      "Reader with five themes, custom fonts, spacing controls, highlights in four colours, notes, bookmarks and Markdown export",
+      "Read aloud with paragraph tracking; optional offline voice via sherpa-onnx (Kokoro), downloaded only if the user turns it on",
+      "Offline-first with no accounts; known limitations are documented in the repo",
+    ],
+    screenshots: [
+      { src: "/projects/pagelight/website-hero.png", alt: "Pagelight website hero", width: 1440, height: 900 },
+      { src: "/projects/pagelight/library-home.png", alt: "Library home with daily goal and continue reading", width: 1080, height: 2400 },
+      { src: "/projects/pagelight/reading-insights.png", alt: "Reading insights and statistics", width: 1080, height: 2400 },
+      { src: "/projects/pagelight/settings.png", alt: "Reader settings", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "spendly",
+    title: "Spendly — Private Offline Expense Tracker",
+    image: "/projects/spendly/website-hero.png",
+    imagePosition: "center",
+    featured: true,
+    description:
+      "An offline-first expense tracker for Android with unlimited wallets, budgets with alerts, recurring bills, lent-and-borrowed tracking and savings goals. All data stays on the device; CSV and Excel export is free.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "MVVM", "Android", "React", "Vite"],
+    href: "https://tryspendly.vercel.app",
+    repo: "https://github.com/tusar1mran/spendly",
+    highlights: [
+      "Unlimited wallets with transfers and fee handling, 22 display currencies and privacy mode",
+      "Overall and per-category monthly budgets with 80% and 100% alerts",
+      "On-device SMS import for Bangladesh mobile wallets and banks, de-duplicated by transaction ID",
+      "Landing page built with Vite, React, GSAP and Framer Motion; screenshots use the app's built-in demo data",
+    ],
+    screenshots: [
+      { src: "/projects/spendly/website-hero.png", alt: "Spendly landing page hero", width: 1440, height: 900 },
+      { src: "/projects/spendly/overview.png", alt: "Overview screen with demo data", width: 1080, height: 2400 },
+      { src: "/projects/spendly/activity.png", alt: "Activity list", width: 1080, height: 2400 },
+      { src: "/projects/spendly/plan-budgets.png", alt: "Budgets and plans", width: 1080, height: 2400 },
+      { src: "/projects/spendly/sync-export.png", alt: "Backup and export", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "rust-remote-desktop",
+    title: "Rust Remote Desktop — Low-Latency Remote Control",
+    image: "/projects/rust-remote-desktop/website-hero.png",
+    imagePosition: "center",
+    featured: true,
+    description:
+      "A lightweight remote desktop for controlling a home PC from another PC or an Android phone, over a Tailscale (WireGuard) network or a pairing-ID relay. Rust host agent and viewer, Android client, relay server and a landing page.",
+    tags: ["Rust", "tokio", "egui", "Android", "Tailscale", "Docker", "Next.js", "GSAP"],
+    href: "https://rust-remote-pc-landing.vercel.app",
+    repo: "https://github.com/Tushar8640/rust-remote-pc",
+    highlights: [
+      "Direct peer-to-peer connection over Tailscale with no port forwarding, secured by a SHA-256 pre-shared token handshake",
+      "Screen capture and streaming with remote mouse, keyboard, scroll and clipboard sync",
+      "egui viewer showing FPS and round-trip latency; Android client with gesture controls and quality modes",
+      "Sub-50 ms input response is the project's target on a direct route, not a measured result",
+      "Windows executable is unsigned, so SmartScreen shows a warning",
+    ],
+    screenshots: [
+      { src: "/projects/rust-remote-desktop/website-hero.png", alt: "Rust Remote Desktop landing page hero", width: 1440, height: 900 },
+      { src: "/projects/rust-remote-desktop/windows-host.png", alt: "Windows host application", width: 1000, height: 720 },
+      { src: "/projects/rust-remote-desktop/android-connect.png", alt: "Android connect screen", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "eldoria",
+    title: "Eldoria — Academy of Arcane Arts (3D Browser Game)",
+    image: "/projects/eldoria/gameplay.png",
+    imagePosition: "center",
+    description:
+      "A third-person fantasy academy exploration game that runs in the desktop browser. Setting, characters, spells and music are original, and all art and audio are generated in the browser. Prototype build.",
+    tags: ["TypeScript", "React", "three.js", "React Three Fiber", "Rapier", "Zustand", "Web Audio", "Vite", "Vitest"],
+    repo: "https://github.com/tusar1mran/Hogwarts",
+    highlights: [
+      "Kinematic character controller with slopes, steps, coyote time, jump buffering and a collision-aware shoulder camera",
+      "Six spells in a registry-driven system with pooled effects, mana and cooldowns, plus a broom flight state machine",
+      "Fully procedural: no external art or audio assets, with generative music per area and synthesised effects",
+      "Quests, NPCs, checkpoints and versioned local save; unit and UI tests with Vitest",
+    ],
+    screenshots: [
+      { src: "/projects/eldoria/gameplay.png", alt: "Gameplay with HUD, minimap and quest tracker", width: 1440, height: 900 },
+      { src: "/projects/eldoria/main-menu.png", alt: "Main menu over the castle", width: 1440, height: 900 },
+      { src: "/projects/eldoria/spellbook.png", alt: "Spellbook panel", width: 1440, height: 900 },
+    ],
+  },
+  {
+    slug: "operation-railhead",
+    title: "Operation Railhead — Tactical Stealth Mission",
+    image: "/projects/operation-railhead/mission-briefing.png",
+    imagePosition: "center",
+    description:
+      "A browser-based tactical stealth FPS mission in the style of early-2000s tactical shooters. Geometry is built from primitives and procedural canvas textures, and every sound is synthesised with Web Audio.",
+    tags: ["TypeScript", "React", "three.js", "React Three Fiber", "Rapier", "postprocessing", "Web Audio", "Vite"],
+    href: "https://igi-neon.vercel.app",
+    repo: "https://github.com/tusar1mran/IGI",
+    highlights: [
+      "Guard AI with suspicion meters driven by distance, light, stance and movement; guards investigate noises and bodies, flank and raise alarms",
+      "Noise model for footsteps by speed and surface and gunshots by weapon, with silent takedowns",
+      "Cameras, searchlights and yard lamps tied to a generator the player can disable",
+      "Entire game generated from code with no external assets; AI and stealth rules documented in the README",
+    ],
+    screenshots: [
+      { src: "/projects/operation-railhead/mission-briefing.png", alt: "Mission briefing screen", width: 1440, height: 900 },
+      { src: "/projects/operation-railhead/main-menu.png", alt: "Main menu", width: 1440, height: 900 },
+      { src: "/projects/operation-railhead/in-mission-parachute.png", alt: "HUD during parachute insertion", width: 1440, height: 900 },
+    ],
+  },
+  {
+    slug: "musicamp",
+    title: "MusicAmp — Android Music Player with 10-Band EQ",
+    image: "/projects/musicamp/website-hero.png",
+    imagePosition: "center",
+    description:
+      "A Poweramp-style Android music player with a 10-band equalizer and DSP controls, playing the on-device library with real tags and background playback. Includes a landing page.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Android AudioFX", "MediaSession", "Android", "React", "Vite"],
+    href: "https://musicamp-landing.vercel.app",
+    repo: "https://github.com/tusar1mran/music-amp",
+    highlights: [
+      "10-band EQ with presets, bass and treble shelves, preamp, limiter, balance, tempo with pitch kept, and reverb through Android AudioFX",
+      "Foreground-service playback with lock-screen and headset controls, gapless and crossfade, queue, playlists and sleep timer",
+      "Five themes, eight accent colours, waveform seek bar and live spectrum, with rotary knobs using haptic detents",
+      "Parametric EQ, ReplayGain and hi-res output are not implemented; screenshots use test tracks",
+    ],
+    screenshots: [
+      { src: "/projects/musicamp/website-hero.png", alt: "MusicAmp landing page hero", width: 1440, height: 900 },
+      { src: "/projects/musicamp/player.png", alt: "Player with equalizer controls", width: 1080, height: 2400 },
+      { src: "/projects/musicamp/library-home.png", alt: "Library home", width: 1080, height: 2400 },
+      { src: "/projects/musicamp/albums.png", alt: "Albums view", width: 1080, height: 2400 },
+      { src: "/projects/musicamp/settings.png", alt: "Settings", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "interview-prep-hub",
+    title: "Interview Prep Hub — Technical Interview Questions",
+    image: "/projects/interview-prep-hub/home.png",
+    imagePosition: "top",
+    description:
+      "A minimal, fast website for technical interview preparation. Each technology stack has curated questions and answers, plus visual explanations such as architecture diagrams and step animations. Work in progress.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "MDX", "Zod", "Shiki"],
+    href: "https://interview-iota-pied.vercel.app",
+    repo: "https://github.com/tusar1mran/interview-prep-hub",
+    highlights: [
+      "Content treated as code: MDX in the repository with zod-validated frontmatter, so the build fails on bad content",
+      "Folder-style sidebar by stack, topic and question, with progress, bookmarks and continue-where-you-left-off stored in the browser",
+      "Light, dark and system themes; answers include a plain Bengali explanation",
+      "Step-animation framework with play, pause, step and reduced-motion support; some stacks are still marked draft",
+    ],
+    screenshots: [
+      { src: "/projects/interview-prep-hub/home.png", alt: "Home page", width: 1440, height: 900 },
+      { src: "/projects/interview-prep-hub/stacks.png", alt: "Stacks list", width: 1440, height: 900 },
+      { src: "/projects/interview-prep-hub/stack-overview.png", alt: "Stack overview", width: 1440, height: 900 },
+      { src: "/projects/interview-prep-hub/topic-light.png", alt: "Topic page, light theme", width: 1440, height: 900 },
+      { src: "/projects/interview-prep-hub/topic-dark.png", alt: "Topic page, dark theme", width: 1440, height: 900 },
+    ],
+  },
+  {
+    slug: "pryme",
+    title: "PRYME — Workout Tracker for Android",
+    image: "/projects/pryme/home.png",
+    imagePosition: "top",
+    description:
+      "An Android workout tracker with routines, an exercise library, workout logging and progress charts with estimated one-rep max.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "Navigation Compose", "Android"],
+    repo: "https://github.com/tusar1mran/gem-tracker",
+    highlights: [
+      "Home view of this week's workouts, saved routines, 30-day volume and personal records",
+      "Exercise library searchable by muscle group and equipment, with custom exercises",
+      "Per-exercise charts for max weight, volume and estimated 1RM with 1M, 3M, 6M and All ranges",
+      "Local Room database with a single-activity Compose navigation structure",
+    ],
+    screenshots: [
+      { src: "/projects/pryme/home.png", alt: "Home with weekly workouts and volume chart", width: 1080, height: 2400 },
+      { src: "/projects/pryme/routines.png", alt: "Routines", width: 1080, height: 2400 },
+      { src: "/projects/pryme/exercises.png", alt: "Exercise library", width: 1080, height: 2400 },
+      { src: "/projects/pryme/progress-charts.png", alt: "Progress charts", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "alerm",
+    title: "Alerm — Mission-Based Smart Alarm for Android",
+    image: "/projects/alerm/home.png",
+    imagePosition: "top",
+    description:
+      "A smart alarm clock for Android where you complete a mission (maths, barcode scan, photo, walk, shake, memory pattern, typing) to dismiss the alarm. Fully offline with no accounts and no network calls.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "CameraX", "ML Kit", "Android"],
+    repo: "https://github.com/tusar1mran/alerm",
+    highlights: [
+      "Seven mission types, up to five chained per alarm, with a practice mode",
+      "Wake-up check: a follow-up notification after dismissal, and the alarm rings again if it is not confirmed in 60 seconds",
+      "Anti-cheat protections using an accessibility guard, Device Admin uninstall protection and volume lock",
+      "Synthesised tones, sleep sounds with timer, wake-up statistics and JSON backup and restore",
+    ],
+    screenshots: [
+      { src: "/projects/alerm/home.png", alt: "Alarms home with next-alarm card", width: 1080, height: 2400 },
+      { src: "/projects/alerm/stats.png", alt: "Wake-up statistics", width: 1080, height: 2400 },
+      { src: "/projects/alerm/settings.png", alt: "Permissions and protections", width: 1080, height: 2400 },
+    ],
+  },
+  {
+    slug: "sobji-bazar",
+    title: "Sobji Bazar — Bangladesh Vegetable Price Trends",
+    image: "/projects/sobji-bazar/home-seasonal-heatmap.png",
+    imagePosition: "center",
+    description:
+      "A Bengali-language web app that collects retail and wholesale vegetable prices for Bangladesh from public sources and shows daily, monthly, yearly and seasonal patterns for each crop.",
+    tags: ["Next.js", "TypeScript", "Node.js", "Data Pipeline", "Bengali UI"],
+    repo: "https://github.com/tusar1mran/Sell-and-buy",
+    highlights: [
+      "Incremental collector with raw-file cache that merges three public sources: TCB, DAM (Krishi Sheba) and WFP via HDX",
+      "Month-by-year heat-map per crop with 30-day change, plus year-over-year charts and custom date ranges",
+      "Provenance shown for every number, with derived values marked",
+      "Based on real public data (44 crops, 72,865 observations in the 19 October 2026 snapshot)",
+    ],
+    screenshots: [
+      { src: "/projects/sobji-bazar/home-seasonal-heatmap.png", alt: "Seasonal price heat-map", width: 1440, height: 900 },
+      { src: "/projects/sobji-bazar/crop-potato.png", alt: "Crop detail page", width: 1440, height: 900 },
+    ],
+  },
+  {
+    slug: "clearmic",
+    title: "ClearMic — Real-Time Noise Cancellation for Windows",
+    image: "/projects/clearmic/control-panel.png",
+    imagePosition: "center",
+    imageFit: "contain",
+    description:
+      "A Windows tray app that removes background noise from a microphone in real time using an RNNoise-style neural DSP filter, and sends clean voice to apps such as Discord, Zoom and Teams through a virtual audio cable.",
+    tags: ["C#", "WinForms", "WinMM", "DSP", "RNNoise", "Windows"],
+    highlights: [
+      "Native WinMM audio with a custom FFT, resampler and RNNoise port; no Chromium or WebView2, chosen to keep memory low",
+      "Control panel with device selectors, aggressiveness slider, voice monitor and a built-in self-test benchmark",
+      "Requirements and architecture decisions documented in the project",
+    ],
+    screenshots: [
+      { src: "/projects/clearmic/control-panel.png", alt: "ClearMic control panel", width: 420, height: 560 },
+    ],
+  },
+  {
+    slug: "agy-browser-extension",
+    title: "agy-browser-extension — Browser Control for Coding Agents",
+    image: "/projects/agy-browser-extension/side-panel-empty-state.png",
+    imagePosition: "top",
+    description:
+      "A Chrome and Edge extension with an MCP server and native messaging host that lets an Antigravity agent work in a browser tab you give it: click, type, scroll, read the page and take screenshots. It acts only inside an explicit session.",
+    tags: ["TypeScript", "Node.js", "Chrome Extension", "MCP", "CDP", "Native Messaging"],
+    repo: "https://github.com/tusar1mran/agy-browser-extension",
+    highlights: [
+      "Safety by design: on-demand sessions only, authenticated local relay over a named pipe, visible cursor and banner, and a Stop shortcut",
+      "Tool set covering tabs, screenshots, page reading, input, forms, file upload, console and network inspection, and batching",
+      "Side panel chat inside the browser; the image shown is the empty state rendered with a stubbed chrome API, not a live session",
+    ],
+    screenshots: [
+      { src: "/projects/agy-browser-extension/side-panel-empty-state.png", alt: "Side panel empty state (rendered with a stubbed chrome API)", width: 840, height: 1520 },
+    ],
+  },
+  {
+    slug: "agent-hub",
+    title: "Agent Hub — Control Coding Agents from Your Phone",
+    image: "/projects/agent-hub/logo.png",
+    imagePosition: "center",
+    imageFit: "contain",
+    description:
+      "A self-hosted hub for controlling the coding agents on a Windows PC (Claude Code, Antigravity or any CLI agent) from a phone. Each chat runs one agent, or a workflow such as Plan then Build, in one project.",
+    tags: ["Node.js", "TypeScript", "React", "Vite", "Tailwind", "PWA", "Tailscale"],
+    repo: "https://github.com/Tushar8640/agent-hub",
+    highlights: [
+      "Phone pairing by QR code with per-device management; reachable over Tailscale with no internet exposure",
+      "Multi-step agent workflows, installable as a home-screen PWA, autostart at Windows login",
+      "A narrow project-roots setting limits which folders agents can touch",
+    ],
+    screenshots: [
+      { src: "/projects/agent-hub/logo.png", alt: "Agent Hub app icon", width: 512, height: 512 },
+    ],
+  },
+  {
+    slug: "adoc-scanner-composer",
+    title: "ADOC Scanner Composer — Document Scanner for Android",
+    image: "/projects/adoc-scanner-composer/home.png",
+    imagePosition: "top",
+    description:
+      "An Android document scanner with multi-page scanning, filters, folders and tags, OCR, ID card and QR tools, digital signatures, watermarks and PDF export.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "CameraX", "ML Kit", "PdfBox", "Android"],
+    repo: "https://github.com/tusar1mran/adoc-scanner-composer",
+    highlights: [
+      "Multi-page scanning with image enhancement, folders, tags and search",
+      "OCR text extraction with ML Kit; ID card, passport and QR scanning",
+      "PDF export with page settings, signatures, watermarks, and trash with recovery",
+    ],
+    screenshots: [
+      { src: "/projects/adoc-scanner-composer/home.png", alt: "Home with scan tools", width: 1080, height: 2400 },
+    ],
+  },
+  {
     slug: "shopnext-ecommerce",
     title: "ShopNext — Discover Quality Products",
     image: "/projects/shopnext-ecommerce.svg",
+    featured: true,
     description:
       "A production-ready e-commerce platform built with Next.js 16 (App Router), Prisma 7, and PostgreSQL. Features a full storefront, multi-step checkout, wishlist, reviews, and an admin dashboard with analytics, inventory, coupons, gift cards, flash sales, and a blog editor.",
     tags: [
@@ -44,6 +357,7 @@ export const projects: Project[] = [
     slug: "kanban-graphql-board",
     title: "Kanban Board — GraphQL Project Management",
     image: "/projects/kanban-graphql-board.svg",
+    featured: true,
     description:
       "A Trello/Jira style Kanban board built to master GraphQL end-to-end. A pnpm monorepo with an Apollo Server + Express + Mongoose backend and a Next.js (App Router) frontend using Apollo Client. Features boards, columns, drag-and-drop cards, team members, assignees, story points, and threaded comments.",
     tags: [

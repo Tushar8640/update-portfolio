@@ -1,18 +1,75 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight, ChevronDown, ChevronUp, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Search,
+} from "lucide-react";
 
 import type { Project } from "@/lib/projects";
 import { focusRing, surface, textLink } from "@/lib/design-tokens";
 
 type SortMode = "original" | "asc" | "desc";
+
+function CoverImage({
+  project,
+  sizes,
+  alt,
+}: {
+  project: Project;
+  sizes: string;
+  alt: string;
+}) {
+  const fit = project.imageFit === "contain" ? "object-contain p-3" : "object-cover";
+  const position =
+    project.imagePosition === "center" ? "object-center" : "object-top";
+  return (
+    <Image
+      src={project.image}
+      alt={alt}
+      fill
+      sizes={sizes}
+      unoptimized={project.image.endsWith(".svg")}
+      className={`${fit} ${position}`}
+    />
+  );
+}
+
+function Gallery({ project }: { project: Project }) {
+  const shots = project.screenshots ?? [];
+  if (shots.length < 2) return null;
+  return (
+    <div
+      role="region"
+      aria-label={`Screenshots of ${project.title}`}
+      tabIndex={0}
+      className={`flex gap-3 overflow-x-auto pb-3 ${focusRing}`}
+    >
+      {shots.map((s) => (
+        <Image
+          key={s.src}
+          src={s.src}
+          alt={s.alt}
+          width={s.width}
+          height={s.height}
+          sizes="(min-width: 640px) 400px, 70vw"
+          className="h-52 w-auto max-w-none shrink-0 rounded-md border border-[#e7e5e4] bg-[#f5f5f4]"
+        />
+      ))}
+    </div>
+  );
+}
 
 function projectLinks(p: Project) {
   return [
@@ -89,13 +146,16 @@ function DetailDrawer({
             </div>
 
             <div className="overflow-hidden rounded-md border border-[#e7e5e4] bg-[#f5f5f4]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.image}
-                alt={`Preview of ${project.title}`}
-                className="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-              />
+              <div className="relative aspect-[16/10] w-full">
+                <CoverImage
+                  project={project}
+                  sizes="240px"
+                  alt={`Preview of ${project.title}`}
+                />
+              </div>
+            </div>
+            <div className="md:col-span-2">
+              <Gallery project={project} />
             </div>
           </div>
         </motion.div>
@@ -107,15 +167,20 @@ function DetailDrawer({
 export function ProjectsIndex({
   projects,
   idPrefix = "idx",
+  pageSize,
 }: {
   projects: Project[];
   idPrefix?: string;
+  /** When set, results are split into pages of this size. */
+  pageSize?: number;
 }) {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [sort, setSort] = useState<SortMode>("original");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [hovered, setHovered] = useState<Project | null>(null);
+  const [page, setPage] = useState(1);
+  const listTop = useRef<HTMLDivElement>(null);
 
   // Smooth spring-driven floating preview coordinates
   const rawX = useMotionValue(-400);
@@ -176,9 +241,23 @@ export function ProjectsIndex({
     );
   }, [indexed, query, activeTag, sort]);
 
+  const pageCount = pageSize ? Math.max(1, Math.ceil(visible.length / pageSize)) : 1;
+  const currentPage = Math.min(page, pageCount);
+  const paged = pageSize
+    ? visible.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    : visible;
+
+  const goToPage = (next: number) => {
+    setPage(next);
+    setExpanded(null);
+    setHovered(null);
+    listTop.current?.scrollIntoView({ block: "start" });
+  };
+
   const clearFilters = () => {
     setQuery("");
     setActiveTag(null);
+    setPage(1);
   };
 
   const toggle = (slug: string) => {
@@ -212,7 +291,10 @@ export function ProjectsIndex({
             id={`${idPrefix}-search`}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search title, description or stack"
             className={`w-full rounded-md border border-[#e7e5e4] bg-white py-2 pl-9 pr-3 text-sm text-[#171717] placeholder:text-[#78716c] ${focusRing}`}
           />
@@ -227,7 +309,10 @@ export function ProjectsIndex({
             type="button"
             whileTap={{ scale: 0.96 }}
             aria-pressed={activeTag === null}
-            onClick={() => setActiveTag(null)}
+            onClick={() => {
+              setActiveTag(null);
+              setPage(1);
+            }}
             className={chipClass(activeTag === null)}
           >
             All
@@ -238,7 +323,10 @@ export function ProjectsIndex({
               type="button"
               whileTap={{ scale: 0.96 }}
               aria-pressed={activeTag === tag}
-              onClick={() => setActiveTag((cur) => (cur === tag ? null : tag))}
+              onClick={() => {
+                setActiveTag((cur) => (cur === tag ? null : tag));
+                setPage(1);
+              }}
               className={chipClass(activeTag === tag)}
             >
               {tag}
@@ -272,7 +360,14 @@ export function ProjectsIndex({
 
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#57534e]">
           <p aria-live="polite">
-            Showing {visible.length} of {projects.length} projects
+            {pageSize && visible.length > pageSize
+              ? `Showing ${(currentPage - 1) * pageSize + 1}–${Math.min(
+                  currentPage * pageSize,
+                  visible.length
+                )} of ${visible.length}`
+              : `Showing ${visible.length}`}
+            {visible.length !== projects.length && ` (filtered from ${projects.length})`}{" "}
+            projects
           </p>
           <p className="hidden sm:block text-[#78716c]">
             Hover a row to preview · Click title to expand
@@ -280,6 +375,7 @@ export function ProjectsIndex({
         </div>
       </div>
 
+      <div ref={listTop} className="scroll-mt-20" />
       {visible.length === 0 ? (
         <div className={`${surface} px-6 py-10 text-center`}>
           <p className="text-sm text-[#171717]">No projects match those filters.</p>
@@ -361,7 +457,7 @@ export function ProjectsIndex({
                 </tr>
               </thead>
               <tbody>
-                {visible.map(({ project: p, n }) => {
+                {paged.map(({ project: p, n }) => {
                   const open = expanded === p.slug;
                   return (
                     <React.Fragment key={p.slug}>
@@ -436,7 +532,7 @@ export function ProjectsIndex({
 
           {/* Mobile stacked cards */}
           <ol className="space-y-3 sm:hidden" aria-label="Projects">
-            {visible.map(({ project: p, n }) => {
+            {paged.map(({ project: p, n }) => {
               const open = expanded === p.slug;
               return (
                 <li key={p.slug} className={`${surface} px-4 py-3`}>
@@ -476,6 +572,51 @@ export function ProjectsIndex({
               );
             })}
           </ol>
+
+          {pageSize && pageCount > 1 && (
+            <nav
+              aria-label="Projects pagination"
+              className="flex flex-wrap items-center justify-between gap-3 pt-2"
+            >
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage - 1)}
+                disabled={currentPage === 1}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#e7e5e4] bg-white px-3 py-1.5 text-xs text-[#171717] transition-colors hover:bg-[#fafaf9] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+              >
+                <ChevronLeft className="size-3.5" aria-hidden="true" />
+                Previous
+              </button>
+              <ul className="flex flex-wrap items-center gap-1.5">
+                {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+                  <li key={n}>
+                    <button
+                      type="button"
+                      onClick={() => goToPage(n)}
+                      aria-label={`Page ${n}`}
+                      aria-current={n === currentPage ? "page" : undefined}
+                      className={`size-8 cursor-pointer rounded-md border font-mono text-xs tabular-nums transition-colors ${focusRing} ${
+                        n === currentPage
+                          ? "border-[#c2410c] bg-white font-medium text-[#c2410c]"
+                          : "border-[#e7e5e4] bg-white text-[#57534e] hover:bg-[#fafaf9] hover:text-[#171717]"
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage + 1)}
+                disabled={currentPage === pageCount}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#e7e5e4] bg-white px-3 py-1.5 text-xs text-[#171717] transition-colors hover:bg-[#fafaf9] disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+              >
+                Next
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+              </button>
+            </nav>
+          )}
         </>
       )}
 
@@ -494,16 +635,16 @@ export function ProjectsIndex({
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f4]">
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={hovered.slug}
-                  src={hovered.image}
-                  alt=""
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.18 }}
-                  className="h-full w-full object-cover"
-                />
+                  className="absolute inset-0"
+                >
+                  <CoverImage project={hovered} sizes="304px" alt="" />
+                </motion.div>
               </AnimatePresence>
             </div>
             <div className="flex items-center justify-between gap-2 border-t border-[#e7e5e4] bg-white px-3 py-2">

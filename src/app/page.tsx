@@ -58,7 +58,10 @@ export default function Home() {
             Full archive
           </Link>
         </div>
-        <ProjectsIndex projects={projects} idPrefix="home" />
+        <ProjectsIndex
+          projects={projects.filter((p) => p.featured)}
+          idPrefix="home"
+        />
       </section>
 
       {/* Skills */}

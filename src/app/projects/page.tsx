@@ -24,7 +24,7 @@ export default function ProjectsPage() {
       </header>
 
       <section data-reveal aria-label="Projects table">
-        <ProjectsIndex projects={projects} idPrefix="projects" />
+        <ProjectsIndex projects={projects} idPrefix="projects" pageSize={8} />
       </section>
     </PageReveal>
   );
