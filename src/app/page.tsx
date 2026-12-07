@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { getAllPosts } from "@/lib/blog";
 import { projects } from "@/lib/projects";
@@ -62,6 +63,15 @@ export default function Home() {
           projects={projects.filter((p) => p.featured)}
           idPrefix="home"
         />
+        <div className="pt-2">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#171717] bg-[#171717] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#c2410c] hover:border-[#c2410c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+          >
+            All projects ({projects.length})
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       {/* Skills */}

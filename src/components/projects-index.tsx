@@ -2,6 +2,7 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -9,6 +10,7 @@ import {
   useSpring,
 } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUpRight,
   ChevronDown,
   ChevronLeft,
@@ -21,6 +23,28 @@ import type { Project } from "@/lib/projects";
 import { focusRing, surface, textLink } from "@/lib/design-tokens";
 
 type SortMode = "original" | "asc" | "desc";
+
+function KeywordList({ tags, max = 4 }: { tags: string[]; max?: number }) {
+  const shown = tags.slice(0, max);
+  const extra = tags.length - shown.length;
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
+      {shown.map((t) => (
+        <li
+          key={t}
+          className="rounded border border-[#d6d3d1] bg-[#fafaf9] px-2 py-0.5 font-mono text-xs font-bold text-[#171717]"
+        >
+          {t}
+        </li>
+      ))}
+      {extra > 0 && (
+        <li className="px-1 py-0.5 font-mono text-xs font-semibold text-[#57534e]">
+          +{extra}
+        </li>
+      )}
+    </ul>
+  );
+}
 
 function CoverImage({
   project,
@@ -82,9 +106,18 @@ function projectLinks(p: Project) {
 
 function LinkList({ project }: { project: Project }) {
   const links = projectLinks(project);
-  if (links.length === 0) return <span className="text-[#57534e]">—</span>;
   return (
-    <ul className="flex flex-wrap gap-x-3 gap-y-1">
+    <ul className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <li>
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label={`Details page for ${project.title}`}
+          className={`inline-flex items-center gap-1 rounded-md border border-[#171717] bg-[#171717] px-2.5 py-1 font-mono text-xs font-bold text-white transition-colors hover:border-[#c2410c] hover:bg-[#c2410c] ${focusRing}`}
+        >
+          Details
+          <ArrowRight className="size-3" aria-hidden="true" />
+        </Link>
+      </li>
       {links.map((l) => (
         <li key={l.label}>
           <a
@@ -133,15 +166,27 @@ function DetailDrawer({
                   ))}
                 </ul>
               )}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded border border-[#e7e5e4] bg-[#fafaf9] px-2 py-0.5 font-mono text-[11px] text-[#57534e]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <Link
+                href={`/projects/${project.slug}`}
+                className={`inline-flex items-center gap-1 pt-1 text-sm font-medium ${textLink}`}
+              >
+                View full details
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+              <div className="space-y-2 pt-2">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#171717]">
+                  Tech stack
+                </h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded border border-[#d6d3d1] bg-[#fafaf9] px-2 py-0.5 font-mono text-xs font-bold text-[#171717]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -500,8 +545,8 @@ export function ProjectsIndex({
                             <span>{p.title}</span>
                           </button>
                         </th>
-                        <td className="px-4 py-3 font-mono text-xs text-[#57534e]">
-                          {p.tags.slice(0, 4).join(" · ")}
+                        <td className="px-4 py-3">
+                          <KeywordList tags={p.tags} />
                         </td>
                         <td className="px-4 py-3">
                           <LinkList project={p} />
@@ -556,10 +601,7 @@ export function ProjectsIndex({
                           aria-hidden="true"
                         />
                       </button>
-                      <p className="font-mono text-xs text-[#57534e]">
-                        <span className="sr-only">Stack: </span>
-                        {p.tags.slice(0, 4).join(" · ")}
-                      </p>
+                      <KeywordList tags={p.tags} />
                       <LinkList project={p} />
                       <DetailDrawer
                         project={p}
