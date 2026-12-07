@@ -16,7 +16,7 @@ export const experiences: ExperienceItem[] = [
     role: "Software Engineer (Full Stack)",
     company: "StarConnect",
     location: "Dhaka, Bangladesh",
-    period: "July 2025 — Present",
+    period: "Dec 2025 — Present",
     current: true,
     summary:
       "Architecting real-time professional networking workflows, high-performance Next.js frontends, and event-driven NestJS microservices.",
@@ -33,7 +33,7 @@ export const experiences: ExperienceItem[] = [
     role: "Full Stack Developer",
     company: "IdeaChord Inc",
     location: "Dhaka, Bangladesh",
-    period: "July 2023 — July 2025",
+    period: "July 2023 — Dec 2025",
     summary:
       "Engineered multi-tenant SaaS platforms, university student management systems, and beneficiary fund management dashboards.",
     highlights: [
@@ -71,6 +71,8 @@ export const skillCategories = [
       "Tailwind CSS",
       "shadcn/ui",
       "Redux Toolkit",
+      "RTK Query",
+      "Material UI",
       "Framer Motion",
       "GSAP",
       "React Native / Expo",
@@ -87,6 +89,7 @@ export const skillCategories = [
       "Redis",
       "RabbitMQ",
       "Elasticsearch",
+      "BullMQ",
       "JWT & RBAC Auth",
     ],
   },
