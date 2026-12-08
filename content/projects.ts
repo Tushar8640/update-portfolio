@@ -25,6 +25,31 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "accessguard-rag",
+    title: "AccessGuard RAG — Role-Based Internal Knowledge Base Chatbot",
+    image: "/projects/accessguard-rag/website-hero.png",
+    imagePosition: "top",
+    description:
+      "A role-aware internal knowledge base chatbot. A demo role switcher (Guest, Employee, Admin) decides which documents can be searched, access filtering is applied inside the vector search before ranking, and every answer streams back as markdown with numbered source citations. Includes an admin dashboard to upload, list and delete documents.",
+    tags: ["Next.js", "App Router", "TypeScript", "Vercel AI SDK", "Gemini", "Pinecone", "shadcn/ui", "Tailwind CSS", "RAG"],
+    href: "https://accessguard-rag.vercel.app",
+    highlights: [
+      "Access control is enforced in the Pinecone query itself (metadata filter on access level), so restricted chunks are never retrieved for a lower role; a check script confirms zero leaks across roles",
+      "Retrieval-augmented answers: Pinecone-hosted embeddings (llama-text-embed-v2) find matching sections, then Gemini answers only from those sources with [n] citations; if nothing is relevant enough it replies that it could not find an answer instead of guessing",
+      "ChatGPT-style streaming chat with full markdown rendering (tables, code highlighting, lists), light/dark/system themes and a responsive mobile layout",
+      "Admin dashboard to upload text, chunk and embed it, list and delete documents, protected by a token in production; corpus of 58 synthetic and public documents kept in the repo and seeded with a script",
+      "Demo project: no login (roles are switched in the UI) and intended for anonymised or synthetic content only; the live site is read-only, so uploads are disabled",
+    ],
+    screenshots: [
+      { src: "/projects/accessguard-rag/website-hero.png", alt: "AccessGuard RAG chat home with role switcher", width: 1512, height: 785 },
+      { src: "/projects/accessguard-rag/chat-admin-answer.png", alt: "Admin role answering a question with source citations", width: 1512, height: 785 },
+      { src: "/projects/accessguard-rag/chat-guest-denied-dark.png", alt: "Guest role asking about restricted content and getting no answer, dark theme", width: 1512, height: 785 },
+      { src: "/projects/accessguard-rag/chat-about-developer-dark.png", alt: "About the developer shortcut returning a formatted markdown answer, dark theme", width: 1512, height: 785 },
+      { src: "/projects/accessguard-rag/dashboard.png", alt: "Admin dashboard for uploading and managing documents", width: 1512, height: 785 },
+      { src: "/projects/accessguard-rag/mobile-chat.png", alt: "Mobile layout with employee answer and citations", width: 340, height: 710 },
+    ],
+  },
+  {
     slug: "pagelight",
     title: "Pagelight — Offline E-Book Reader for Android",
     image: "/projects/pagelight/website-hero.png",
