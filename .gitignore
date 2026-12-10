@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Fiverr gig image build cache
+fiverr-gigs/_build/.html/
